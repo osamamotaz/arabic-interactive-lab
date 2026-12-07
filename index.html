@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العربية التفاعلية — تدريبات وألعاب (A1–C2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#f1f5f9',
+              100: '#e2e8f0',
+              700: '#1b3154',
+              800: '#132542',
+              900: '#0F1E36',
+              950: '#091324'
+            },
+            gold: {
+              400: '#d4b370',
+              500: '#C5A059',
+              600: '#a8843f'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --brand-primary: #0284c7;
+      --brand-accent: #0d9488;
+      --body-font: 'Cairo', system-ui, sans-serif;
+      --heading-font: 'Palestine', 'Palestine Typeface', 'Amiri', 'Cairo', serif;
+    }
+    body {
+      font-family: var(--body-font);
+    }
+    h1, h2, h3, .heading-font {
+      font-family: var(--heading-font);
+    }
+    .ar-text {
+      font-family: var(--body-font);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .en-text {
+      font-family: 'Cairo', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    /* 3D flip cards for Memory Game */
+    .memory-card {
+      perspective: 1000px;
+    }
+    .memory-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .memory-card.flipped .memory-inner,
+    .memory-card.matched .memory-inner {
+      transform: rotateY(180deg);
+    }
+    .memory-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .memory-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-sky-200/70">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/95 dark:bg-slate-900/95 border-b border-sky-100 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-start group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L4.5 20H8.2L9.8 16H14.2L15.8 20H19.5L12 3Z" fill="#FFFFFF"/>
+            <path d="M7.5 13.8L17.2 10.6L16.5 12.9L6.8 15.8L7.5 13.8Z" fill="#FDE68A"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white flex items-center gap-1.5">
+            <span data-i18n="brandTitle">العربية التفاعلية</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium" data-i18n="brandSubtitle">
+            تدريبات وألعاب · A1–C2
+          </div>
+        </div>
+      </button>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- XP Badge -->
+        <div dir="ltr" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-bold">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="xpDisplay">0</span>
+          <span>XP</span>
+        </div>
+
+        <!-- Tashkeel Toggle -->
+        <button id="tashkeelToggleBtn" type="button" title="إظهار أو إخفاء التشكيل"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-sky-400 transition-colors">
+          <span class="ar-text text-sm leading-none">تَشكيل</span>
+          <span id="tashkeelStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+
+        <!-- Language / Direction Toggle -->
+        <button id="langToggleBtn" type="button"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-sky-400 transition-colors">
+          <i data-lucide="languages" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i>
+          <span id="langToggleLabel">English</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" type="button" aria-label="الصوت"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-sky-400 text-slate-600 dark:text-slate-300 transition-colors">
+          <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" aria-label="الوضع"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-sky-400 text-slate-600 dark:text-slate-300 transition-colors">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="space-y-6 animate-pop">
+      <!-- Hero Banner (Light Airy Pastel) -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-sky-50 via-cyan-50/70 to-amber-50/60 dark:from-slate-800 dark:via-slate-800 dark:to-slate-800 text-slate-800 dark:text-white p-6 sm:p-8 shadow-sm border border-sky-200/80 dark:border-slate-700">
+        <div class="absolute -top-20 -end-20 w-64 h-64 rounded-full bg-sky-200/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -start-16 w-64 h-64 rounded-full bg-teal-200/35 blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-700 border border-sky-200 dark:border-slate-600 text-sky-700 dark:text-sky-300 text-xs font-bold shadow-2xs">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              <span data-i18n="heroBadge">تعلّم العربية بالممارسة واللعب</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-slate-900 dark:text-white" data-i18n="heroTitle">
+              تدريبات وألعاب تفاعلية للناطقين بغير العربية
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="heroDesc">
+              اختر مستواك من A1 حتى C2 وتدرّب عبر 6 ألعاب تفاعلية متنوعة بواجهة عربية سهلة وواضحة.
+            </p>
+          </div>
+
+          <!-- Overall Progress Card -->
+          <div class="bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm border border-sky-200/70 dark:border-slate-700 rounded-xl p-4 sm:p-5 min-w-[250px] space-y-3 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span data-i18n="overallProgress">التقدّم الكلّي</span>
+              <span id="overallPercentText" class="font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-sky-100 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="overallProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 font-semibold">
+                <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span id="completedGamesCount">0 / 36</span>
+                <span class="text-slate-500 dark:text-slate-400 font-normal" data-i18n="gamesDone">لعبة مكتملة</span>
+              </div>
+              <button id="openResetModalBtn" type="button" class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 underline underline-offset-2 text-[11px] transition-colors" data-i18n="resetBtn">
+                إعادة ضبط
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Section Tabs: Exercises/Games vs Illustrated Stories -->
+      <div class="flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-fit shadow-2xs">
+        <button id="tabGamesBtn" type="button"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-sky-500 text-white shadow-sm">
+          <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+          <span data-i18n="tabGames">التدريبات والألعاب</span>
+        </button>
+        <button id="tabStoriesBtn" type="button"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span data-i18n="tabStories">القصص المصورة</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold">جديد</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: EXERCISES & GAMES -->
+      <div id="gamesTabPanel" class="space-y-6">
+      <!-- CEFR Level Selector (6 levels: A1 to C2) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-sky-500"></i>
+            <span data-i18n="chooseLevel">اختر المستوى</span>
+          </h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline" data-i18n="cefrHint">
+            مقسّمة وفق الإطار الأوروبي المرجعي للغات (A1–C2)
+          </span>
+        </div>
+
+        <div id="levelCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Selected Level Games Grid (6 Games per Level) -->
+      <div class="space-y-4 pt-1">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="activeLevelBadge" class="px-2.5 py-0.5 rounded-md bg-sky-500 text-white text-xs font-extrabold">A1</span>
+              <h2 id="activeLevelHeading" class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white"></h2>
+            </div>
+            <p id="activeLevelSubheading" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <i data-lucide="gamepad-2" class="w-4 h-4 text-teal-500"></i>
+            <span id="activeLevelStatsText"></span>
+          </div>
+        </div>
+
+        <div id="gamesGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 6 Game Cards populated dynamically -->
+        </div>
+      </div>
+      </div><!-- /gamesTabPanel -->
+
+      <!-- PANEL 2: ILLUSTRATED STORIES (القصص المصورة) -->
+      <div id="storiesTabPanel" class="hidden space-y-6 animate-pop">
+        <!-- Stories Library Header -->
+        <div id="storiesLibraryView" class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                <i data-lucide="book-open-text" class="w-5 h-5 text-sky-500"></i>
+                <span data-i18n="storiesHeading">مكتبة القصص المصورة</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="storiesSubheading">
+                اقرأ القصة المصورة، استمع للنطق أو ارفع تسجيلك الصوتي، وتعلّم أهم المفردات.
+              </p>
+            </div>
+            <div id="storyFilterBar" class="flex flex-wrap items-center gap-1.5">
+              <!-- Level filter pills -->
+            </div>
+          </div>
+
+          <div id="storiesGridContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Story cards rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Single Story Reader View -->
+        <div id="storyReaderView" class="hidden space-y-5 animate-pop">
+          <!-- Rendered dynamically when a story is opened -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME ARENA VIEW -->
+    <section id="gameArenaView" class="hidden space-y-5 animate-pop">
+      <!-- Game Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-navy-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-3">
+          <button id="backToDashboardBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+            <i id="backArrowIcon" data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span data-i18n="backToLevels">المستويات · Levels</span>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="arenaLevelBadge" class="px-2 py-0.5 rounded bg-sky-500 text-white text-[11px] font-bold">A1</span>
+              <h2 id="arenaGameTitle" class="font-bold text-sm sm:text-base text-slate-800 dark:text-white"></h2>
+            </div>
+            <p id="arenaGameSubtitle" class="text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="arenaMetric1" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"></div>
+          <div id="arenaMetric2" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-gold-500/15 border border-gold-500/30 text-xs font-bold text-amber-800 dark:text-gold-400"></div>
+          <button id="restartCurrentGameBtn" type="button" title="Restart / إعادة"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-600 dark:text-slate-300 transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar inside Arena -->
+      <div class="w-full h-2 bg-slate-200 dark:bg-navy-800 rounded-full overflow-hidden">
+        <div id="arenaProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Dynamic Game Stage -->
+      <div id="gameStage" class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8 min-h-[380px]">
+        <!-- Rendered by active game engine -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Completion Modal -->
+  <div id="completionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 sm:p-7 text-center shadow-2xl space-y-5 animate-pop">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 dark:bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-500">
+        <i data-lucide="award" class="w-9 h-9"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 id="modalTitle" class="text-xl font-extrabold text-navy-900 dark:text-white">أحسنت! · Well Done!</h3>
+        <p id="modalSubtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
+      </div>
+      <div id="modalStars" class="flex items-center justify-center gap-2 text-gold-500"></div>
+      <div class="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-navy-800/80 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+        <div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="scoreLabel">النتيجة · Score</div>
+          <div id="modalScoreVal" class="text-lg font-extrabold text-navy-900 dark:text-white"></div>
+        </div>
+        <div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="xpEarnedLabel">النقاط · XP Earned</div>
+          <div id="modalXpVal" dir="ltr" class="text-lg font-extrabold text-gold-600 dark:text-gold-400"></div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button id="modalPlayAgainBtn" type="button"
+          class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 text-sm font-semibold transition-colors" data-i18n="playAgain">
+          إعادة اللعب · Replay
+        </button>
+        <button id="modalNextGameBtn" type="button"
+          class="flex-1 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition-colors" data-i18n="nextGame">
+          اللعبة التالية
+        </button>
+      </div>
+      <button id="modalBackHomeBtn" type="button" class="text-xs text-slate-500 hover:text-navy-900 dark:hover:text-white underline underline-offset-2" data-i18n="backToDashboardLink">
+        العودة لقائمة الألعاب · Back to Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 animate-pop">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-base text-navy-900 dark:text-white" data-i18n="resetConfirmTitle">إعادة ضبط التقدّم؟</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="resetConfirmSub">Reset all XP and completed games?</p>
+        </div>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button id="cancelResetBtn" type="button" class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors" data-i18n="cancel">
+          إلغاء · Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition-colors" data-i18n="confirmReset">
+          نعم، امسح · Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 start-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-navy-900 dark:bg-slate-100 text-white dark:text-navy-950 text-xs sm:text-sm font-semibold shadow-lg flex items-center gap-2"></div>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script>
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'arabic_interactive_lab_v2';
+
+    let state = {
+      lang: 'ar',            // 'ar' (RTL primary) or 'en' (LTR primary)
+      dark: false,
+      sound: true,
+      tashkeel: true,
+      selectedLevel: 'A1',
+      dashboardTab: 'games', // 'games' | 'stories'
+      storyFilter: 'ALL',    // 'ALL' | 'A1' | 'A2-B1' | 'B2-C1'
+      activeStoryId: null,
+      showStoryEnglish: false,
+      storyAudioUrls: {},    // { storyId: objectURL } for user-uploaded recordings
+      storyRate: 0.9,
+      storyExerciseTab: 'mcq', // 'mcq' | 'tf' | 'fill'
+      storyAnswers: {},        // { storyId: { mcq: {}, tf: {}, fill: {}, rewarded: false } }
+      activeView: 'dashboard', // 'dashboard' | 'arena'
+      activeGame: null,        // 'quiz' | 'match' | 'sentence' | 'memory' | 'fill' | 'tf'
+      xp: 0,
+      completed: {}            // { "A1_quiz": { stars: 3, bestScore: "8/8" } }
+    };
+
+    // Runtime state for active game
+    let gameState = {};
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('arabic_interactive_lab_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.xp === 'number') state.xp = parsed.xp;
+          if (parsed.completed && typeof parsed.completed === 'object') state.completed = parsed.completed;
+          if (parsed.lang === 'en' || parsed.lang === 'ar') state.lang = parsed.lang;
+          if (typeof parsed.dark === 'boolean') state.dark = parsed.dark;
+          if (typeof parsed.sound === 'boolean') state.sound = parsed.sound;
+          if (typeof parsed.tashkeel === 'boolean') state.tashkeel = parsed.tashkeel;
+          if (['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(parsed.selectedLevel)) state.selectedLevel = parsed.selectedLevel;
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          completed: state.completed,
+          lang: state.lang,
+          dark: state.dark,
+          sound: state.sound,
+          tashkeel: state.tashkeel,
+          selectedLevel: state.selectedLevel
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // 3. UTILITIES: TASHKEEL STRIPPER, WEB AUDIO SFX, TTS, SHUFFLE, TOAST
+    // =========================================================================
+    function formatArabic(text) {
+      if (!text) return '';
+      if (state.tashkeel) return text;
+      return text.replace(/[\u064B-\u065F\u0670]/g, '');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          [523.25, 659.25].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.24);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.13, now + idx * 0.09 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.36);
+          });
+        }
+      } catch (e) {
+        // Audio not supported
+      }
+    }
+
+    function speakArabic(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast(state.lang === 'ar' ? 'النطق الصوتي غير مدعوم في هذا المتصفح' : 'Speech not supported in this browser');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ar-SA';
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore TTS error
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      inner.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 4. UI CHROME & DASHBOARD RENDERING
+    // =========================================================================
+    function applyThemeAndDirection() {
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+
+      if (state.dark) {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+
+
+      const dict = UI_STRINGS[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById('xpDisplay').textContent = state.xp;
+      document.getElementById('langToggleLabel').textContent = state.lang === 'ar' ? 'English' : 'العربية';
+
+      const dot = document.getElementById('tashkeelStatusDot');
+      dot.className = state.tashkeel
+        ? 'w-2 h-2 rounded-full bg-emerald-500'
+        : 'w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600';
+
+      const soundIcon = document.getElementById('soundIcon');
+      soundIcon.setAttribute('data-lucide', state.sound ? 'volume-2' : 'volume-x');
+
+      const themeIcon = document.getElementById('themeIcon');
+      themeIcon.setAttribute('data-lucide', state.dark ? 'sun' : 'moon');
+
+      const backArrow = document.getElementById('backArrowIcon');
+      if (backArrow) {
+        backArrow.setAttribute('data-lucide', state.lang === 'ar' ? 'arrow-right' : 'arrow-left');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getLevelCompletion(levelId) {
+      let done = 0;
+      GAME_TYPES.forEach((g) => {
+        if (state.completed[`${levelId}_${g.id}`]) done++;
+      });
+      return { done, total: GAME_TYPES.length };
+    }
+
+    function renderDashboard() {
+      const totalGames = LEVELS.length * GAME_TYPES.length;
+      const doneGames = Object.keys(state.completed).length;
+      const pct = Math.round((doneGames / totalGames) * 100);
+      document.getElementById('overallPercentText').textContent = `${pct}%`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+      document.getElementById('completedGamesCount').textContent = `${doneGames} / ${totalGames}`;
+      document.getElementById('xpDisplay').textContent = state.xp;
+
+      // Render 6 Level Cards (A1–C2)
+      const levelContainer = document.getElementById('levelCardsContainer');
+      levelContainer.innerHTML = '';
+
+      LEVELS.forEach((lvl) => {
+        const isSelected = lvl.id === state.selectedLevel;
+        const { done, total } = getLevelCompletion(lvl.id);
+        const lvlPct = Math.round((done / total) * 100);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-start p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3 ${
+          isSelected
+            ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-950 dark:text-white border-sky-400 shadow-sm ring-2 ring-sky-400/25'
+            : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:border-sky-300 hover:shadow-sm'
+        }`;
+
+        const primaryTitle = state.lang === 'ar' ? lvl.arName : lvl.enName;
+        const secondaryTitle = state.lang === 'ar' ? '' : lvl.arName;
+        const desc = state.lang === 'ar' ? lvl.arDesc : lvl.enDesc;
+
+        card.innerHTML = `
+          <div class="w-full space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide ${
+                isSelected
+                  ? 'bg-sky-500 text-white'
+                  : 'bg-sky-50 dark:bg-slate-700 text-sky-700 dark:text-sky-300'
+              }">${lvl.id}</span>
+              <span class="text-xs font-semibold ${isSelected ? 'text-sky-700 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400'}">${done}/${total}</span>
+            </div>
+            <div>
+              <div class="font-bold text-base leading-tight">${primaryTitle}</div>
+              ${secondaryTitle ? `<div class="text-xs text-slate-500 dark:text-slate-400">${secondaryTitle}</div>` : ''}
+            </div>
+            <p class="text-xs leading-relaxed ${isSelected ? 'text-slate-600 dark:text-slate-300' : 'text-slate-500 dark:text-slate-400'}">${desc}</p>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden ${isSelected ? 'bg-sky-200/80 dark:bg-slate-700' : 'bg-slate-100 dark:bg-slate-700'}">
+            <div class="h-full rounded-full transition-all duration-300 bg-gradient-to-r from-sky-500 to-teal-400" style="width: ${lvlPct}%"></div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          playTone('click');
+          state.selectedLevel = lvl.id;
+          saveProgress();
+          renderDashboard();
+        });
+        levelContainer.appendChild(card);
+      });
+
+      // Active Level Heading
+      const activeLvl = LEVELS.find((l) => l.id === state.selectedLevel);
+      const { done, total } = getLevelCompletion(activeLvl.id);
+      document.getElementById('activeLevelBadge').textContent = activeLvl.id;
+      document.getElementById('activeLevelHeading').textContent =
+        state.lang === 'ar' ? activeLvl.arName : `${activeLvl.enName} · ${activeLvl.arName}`;
+      document.getElementById('activeLevelSubheading').textContent =
+        state.lang === 'ar' ? activeLvl.arDesc : activeLvl.enDesc;
+      document.getElementById('activeLevelStatsText').textContent =
+        state.lang === 'ar' ? `مكتمل ${done} من ${total} ألعاب` : `${done} of ${total} games completed`;
+
+      // Render 6 Games Grid for Active Level
+      const gamesGrid = document.getElementById('gamesGridContainer');
+      gamesGrid.innerHTML = '';
+      const dict = UI_STRINGS[state.lang];
+
+      GAME_TYPES.forEach((game) => {
+        const key = `${activeLvl.id}_${game.id}`;
+        const record = state.completed[key];
+        const primaryName = state.lang === 'ar' ? game.arName : game.enName;
+        const secondaryName = state.lang === 'ar' ? game.enName : game.arName;
+        const desc = state.lang === 'ar' ? game.arDesc : game.enDesc;
+
+        const el = document.createElement('div');
+        el.className = 'group bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 flex flex-col justify-between gap-4 hover:border-sky-400 hover:shadow-md transition-all duration-200';
+
+        const starsHtml = record
+          ? `<div class="flex items-center gap-0.5 text-amber-400">${[1, 2, 3]
+              .map((s) => `<i data-lucide="star" class="w-3.5 h-3.5 ${s <= record.stars ? 'fill-current' : 'opacity-25'}"></i>`)
+              .join('')}</div>`
+          : '';
+
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">
+                <i data-lucide="${game.icon}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-slate-800 dark:text-white leading-snug">${primaryName}</h3>
+                ${state.lang === 'en' ? `<div class="text-xs font-medium text-slate-500 dark:text-slate-400">${secondaryName}</div>` : ''}
+              </div>
+            </div>
+            ${
+              record
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold shrink-0">
+                     <i data-lucide="check" class="w-3 h-3"></i> ${dict.completedTag}
+                   </span>`
+                : `<span dir="ltr" class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold shrink-0">+${game.xp} XP</span>`
+            }
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${desc}</p>
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+            <div class="flex items-center gap-2">
+              ${starsHtml}
+              ${
+                record
+                  ? `<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${record.bestScore}</span>`
+                  : `<span class="text-xs text-slate-400">${activeLvl.id}</span>`
+              }
+            </div>
+            <button type="button" data-launch-game="${game.id}"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition-colors shadow-2xs">
+              <span>${dict.playNow}</span>
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+            </button>
+          </div>
+        `;
+
+        el.querySelector('[data-launch-game]').addEventListener('click', () => {
+          playTone('click');
+          launchGame(activeLvl.id, game.id);
+        });
+
+        gamesGrid.appendChild(el);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION BETWEEN DASHBOARD & GAME ARENA
+    // =========================================================================
+    function showDashboard() {
+      state.activeView = 'dashboard';
+      state.activeGame = null;
+      document.getElementById('completionModal').classList.add('hidden');
+      document.getElementById('gameArenaView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      renderDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchGame(levelId, gameId) {
+      state.selectedLevel = levelId;
+      state.activeView = 'arena';
+      state.activeGame = gameId;
+
+      document.getElementById('completionModal').classList.add('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('gameArenaView').classList.remove('hidden');
+
+      const gameMeta = GAME_TYPES.find((g) => g.id === gameId);
+      const lvlMeta = LEVELS.find((l) => l.id === levelId);
+      document.getElementById('arenaLevelBadge').textContent = levelId;
+      document.getElementById('arenaGameTitle').textContent =
+        state.lang === 'ar' ? gameMeta.arName : `${gameMeta.enName} · ${gameMeta.arName}`;
+      document.getElementById('arenaGameSubtitle').textContent =
+        state.lang === 'ar' ? lvlMeta.arName : lvlMeta.enName;
+
+      if (gameId === 'quiz') initQuizGame(levelId);
+      else if (gameId === 'match') initMatchGame(levelId);
+      else if (gameId === 'sentence') initSentenceGame(levelId);
+      else if (gameId === 'memory') initMemoryGame(levelId);
+      else if (gameId === 'fill') initFillGame(levelId);
+      else if (gameId === 'tf') initTFGame(levelId);
+
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function completeGame(scoreText, accuracyRatio) {
+      playTone('win');
+      const levelId = state.selectedLevel;
+      const gameId = state.activeGame;
+      const gameMeta = GAME_TYPES.find((g) => g.id === gameId);
+      const key = `${levelId}_${gameId}`;
+
+      const stars = accuracyRatio >= 0.9 ? 3 : accuracyRatio >= 0.65 ? 2 : 1;
+      const isFirstTime = !state.completed[key];
+      const earnedXp = isFirstTime ? gameMeta.xp : Math.round(gameMeta.xp * 0.4);
+
+      state.xp += earnedXp;
+      const prevStars = state.completed[key] ? state.completed[key].stars : 0;
+      state.completed[key] = {
+        stars: Math.max(prevStars, stars),
+        bestScore: scoreText
+      };
+      saveProgress();
+      document.getElementById('xpDisplay').textContent = state.xp;
+
+      if (typeof window.confetti === 'function') {
+        try {
+          window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } });
+        } catch (e) {}
+      }
+
+      document.getElementById('modalTitle').textContent =
+        stars === 3
+          ? (state.lang === 'ar' ? 'ممتاز! أداء رائع' : 'Excellent!')
+          : (state.lang === 'ar' ? 'أحسنت! واصل التقدّم' : 'Well Done!');
+      document.getElementById('modalSubtitle').textContent =
+        state.lang === 'ar' ? `${levelId} — ${gameMeta.arName}` : `${levelId} — ${gameMeta.enName}`;
+      document.getElementById('modalScoreVal').textContent = scoreText;
+      document.getElementById('modalXpVal').textContent = `+${earnedXp} XP`;
+      document.getElementById('modalStars').innerHTML = [1, 2, 3]
+        .map(
+          (s) =>
+            `<i data-lucide="star" class="w-8 h-8 ${
+              s <= stars ? 'fill-current text-gold-500' : 'text-slate-300 dark:text-slate-700'
+            }"></i>`
+        )
+        .join('');
+
+      document.getElementById('completionModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. GAME ENGINE 1: MULTIPLE CHOICE (اختيار من متعدد)
+    // =========================================================================
+    function initQuizGame(levelId) {
+      const questions = CURRICULUM[levelId].quiz;
+      gameState = {
+        type: 'quiz',
+        questions,
+        index: 0,
+        score: 0,
+        answered: false,
+        selectedOption: null
+      };
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const { questions, index, score, answered, selectedOption } = gameState;
+      const q = questions[index];
+      const dict = UI_STRINGS[state.lang];
+
+      document.getElementById('arenaMetric1').textContent =
+        state.lang === 'ar' ? `السؤال ${index + 1} / ${questions.length}` : `Q ${index + 1} / ${questions.length}`;
+      document.getElementById('arenaMetric2').textContent =
+        state.lang === 'ar' ? `النقاط: ${score}` : `Score: ${score}`;
+      document.getElementById('arenaProgressBar').style.width = `${((index + (answered ? 1 : 0)) / questions.length) * 100}%`;
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <p class="ar-text text-xl sm:text-2xl font-bold text-navy-900 dark:text-white leading-relaxed">${formatArabic(q.arPrompt)}</p>
+                <p class="en-text text-sm text-slate-600 dark:text-slate-300">${q.enPrompt}</p>
+              </div>
+              <button id="quizSpeakBtn" type="button" title="${dict.listenBtn}"
+                class="shrink-0 p-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 hover:border-gold-500 text-navy-900 dark:text-gold-400 transition-colors">
+                <i data-lucide="volume-2" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div id="quizFeedbackBox" class="${answered ? '' : 'hidden'} p-4 rounded-xl border text-sm space-y-1 animate-pop"></div>
+
+          <div class="flex justify-end">
+            <button id="quizNextBtn" type="button" class="${answered ? '' : 'hidden'} inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition-colors">
+              <span>${index + 1 < questions.length ? dict.nextQuestion : dict.finishGame}</span>
+              <i data-lucide="${state.lang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('quizSpeakBtn').addEventListener('click', () => speakArabic(q.tts));
+
+      const grid = document.getElementById('quizOptionsGrid');
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = answered;
+
+        let styleClass =
+          'bg-white dark:bg-navy-800/50 border-slate-200 dark:border-slate-700 hover:border-gold-500 hover:bg-amber-50/40 dark:hover:bg-navy-800';
+        if (answered) {
+          if (optIdx === q.correct) {
+            styleClass = 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+          } else if (optIdx === selectedOption) {
+            styleClass = 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200 animate-shake';
+          } else {
+            styleClass = 'bg-slate-50 dark:bg-navy-900 border-slate-200 dark:border-slate-800 opacity-55';
+          }
+        }
+
+        btn.className = `p-4 rounded-xl border-2 text-start transition-all flex items-center justify-between gap-2 ${styleClass}`;
+        btn.innerHTML = `
+          <div>
+            <div class="font-bold text-base">${formatArabic(opt.ar)}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${opt.en}</div>
+          </div>
+          ${
+            answered && optIdx === q.correct
+              ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>'
+              : answered && optIdx === selectedOption && optIdx !== q.correct
+              ? '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0"></i>'
+              : ''
+          }
+        `;
+
+        btn.addEventListener('click', () => {
+          if (gameState.answered) return;
+          gameState.answered = true;
+          gameState.selectedOption = optIdx;
+          if (optIdx === q.correct) {
+            gameState.score++;
+            playTone('correct');
+          } else {
+            playTone('wrong');
+          }
+          renderQuizStep();
+        });
+        grid.appendChild(btn);
+      });
+
+      if (answered) {
+        const isCorrect = selectedOption === q.correct;
+        const fb = document.getElementById('quizFeedbackBox');
+        fb.className = `p-4 rounded-xl border text-sm space-y-1 animate-pop ${
+          isCorrect
+            ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
+        }`;
+        fb.innerHTML = `
+          <div class="font-bold">${state.lang === 'ar' ? (isCorrect ? 'إجابة صحيحة!' : 'حاول تذكّر القاعدة') : (isCorrect ? 'Correct!' : 'Not quite!')}</div>
+          <div class="ar-text text-sm">${formatArabic(q.explainAr)}</div>
+          <div class="en-text text-xs opacity-85">${q.explainEn}</div>
+        `;
+
+        document.getElementById('quizNextBtn').addEventListener('click', () => {
+          playTone('click');
+          if (gameState.index + 1 < questions.length) {
+            gameState.index++;
+            gameState.answered = false;
+            gameState.selectedOption = null;
+            renderQuizStep();
+          } else {
+            completeGame(`${gameState.score} / ${questions.length}`, gameState.score / questions.length);
+          }
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. GAME ENGINE 2: WORD MATCHING (توصيل الكلمات - 8 Pairs)
+    // =========================================================================
+    function initMatchGame(levelId) {
+      const pairs = CURRICULUM[levelId].match;
+      const arItems = shuffleArray(pairs.map((p, idx) => ({ id: idx, text: p.ar })));
+      const enItems = shuffleArray(pairs.map((p, idx) => ({ id: idx, text: p.en })));
+      gameState = {
+        type: 'match',
+        total: pairs.length,
+        arItems,
+        enItems,
+        selectedAr: null,
+        selectedEn: null,
+        matchedIds: new Set(),
+        attempts: 0,
+        wrongPair: null
+      };
+      renderMatchBoard();
+    }
+
+    function renderMatchBoard() {
+      const { total, arItems, enItems, selectedAr, selectedEn, matchedIds, attempts, wrongPair } = gameState;
+
+      document.getElementById('arenaMetric1').textContent =
+        state.lang === 'ar' ? `المتطابق: ${matchedIds.size} / ${total}` : `Matched: ${matchedIds.size} / ${total}`;
+      document.getElementById('arenaMetric2').textContent =
+        state.lang === 'ar' ? `المحاولات: ${attempts}` : `Attempts: ${attempts}`;
+      document.getElementById('arenaProgressBar').style.width = `${(matchedIds.size / total) * 100}%`;
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            ${
+              state.lang === 'ar'
+                ? 'اضغط على كلمة عربية ثم اضغط على معناها بالإنجليزية لتوصيلهما · Tap an Arabic word, then its English match'
+                : 'Tap an Arabic word, then tap its English meaning to match · اضغط على الكلمة العربية ثم معناها'
+            }
+          </div>
+          <div class="grid grid-cols-2 gap-3.5 sm:gap-6">
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">العربية · Arabic</div>
+              <div id="matchArCol" class="space-y-2"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">English · الإنجليزية</div>
+              <div id="matchEnCol" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const arCol = document.getElementById('matchArCol');
+      const enCol = document.getElementById('matchEnCol');
+
+      arItems.forEach((item) => {
+        const isMatched = matchedIds.has(item.id);
+        const isSelected = selectedAr === item.id;
+        const isWrong = wrongPair && wrongPair.ar === item.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isMatched;
+        btn.className = `w-full px-3.5 py-3 rounded-xl border-2 font-bold text-sm sm:text-base ar-text transition-all flex items-center justify-between ${
+          isMatched
+            ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-400 text-emerald-700 dark:text-emerald-300 opacity-75 cursor-default'
+            : isWrong
+            ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 animate-shake'
+            : isSelected
+            ? 'bg-sky-500 text-white border-sky-500 shadow-sm scale-[1.01]'
+            : 'bg-white dark:bg-navy-800 border-slate-200 dark:border-slate-700 hover:border-gold-500'
+        }`;
+        btn.innerHTML = `
+          <span>${formatArabic(item.text)}</span>
+          ${isMatched ? '<i data-lucide="check" class="w-4 h-4 shrink-0"></i>' : '<i data-lucide="circle-dot" class="w-3.5 h-3.5 opacity-40 shrink-0"></i>'}
+        `;
+        btn.addEventListener('click', () => handleMatchSelect('ar', item.id));
+        arCol.appendChild(btn);
+      });
+
+      enItems.forEach((item) => {
+        const isMatched = matchedIds.has(item.id);
+        const isSelected = selectedEn === item.id;
+        const isWrong = wrongPair && wrongPair.en === item.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isMatched;
+        btn.className = `w-full px-3.5 py-3 rounded-xl border-2 font-semibold text-xs sm:text-sm en-text transition-all flex items-center justify-between ${
+          isMatched
+            ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-400 text-emerald-700 dark:text-emerald-300 opacity-75 cursor-default'
+            : isWrong
+            ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 animate-shake'
+            : isSelected
+            ? 'bg-sky-500 text-white border-sky-500 shadow-sm scale-[1.01]'
+            : 'bg-white dark:bg-navy-800 border-slate-200 dark:border-slate-700 hover:border-gold-500'
+        }`;
+        btn.innerHTML = `
+          <span>${item.text}</span>
+          ${isMatched ? '<i data-lucide="check" class="w-4 h-4 shrink-0"></i>' : '<i data-lucide="circle-dot" class="w-3.5 h-3.5 opacity-40 shrink-0"></i>'}
+        `;
+        btn.addEventListener('click', () => handleMatchSelect('en', item.id));
+        enCol.appendChild(btn);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleMatchSelect(side, id) {
+      if (gameState.wrongPair) return;
+      playTone('click');
+      if (side === 'ar') gameState.selectedAr = gameState.selectedAr === id ? null : id;
+      else gameState.selectedEn = gameState.selectedEn === id ? null : id;
+
+      if (gameState.selectedAr !== null && gameState.selectedEn !== null) {
+        gameState.attempts++;
+        if (gameState.selectedAr === gameState.selectedEn) {
+          gameState.matchedIds.add(gameState.selectedAr);
+          gameState.selectedAr = null;
+          gameState.selectedEn = null;
+          playTone('correct');
+          renderMatchBoard();
+          if (gameState.matchedIds.size === gameState.total) {
+            const acc = Math.min(1, gameState.total / Math.max(gameState.attempts, 1));
+            setTimeout(() => {
+              completeGame(`${gameState.total}/${gameState.total} (${gameState.attempts} tries)`, acc);
+            }, 350);
+          }
+        } else {
+          playTone('wrong');
+          gameState.wrongPair = { ar: gameState.selectedAr, en: gameState.selectedEn };
+          renderMatchBoard();
+          setTimeout(() => {
+            gameState.wrongPair = null;
+            gameState.selectedAr = null;
+            gameState.selectedEn = null;
+            renderMatchBoard();
+          }, 500);
+        }
+      } else {
+        renderMatchBoard();
+      }
+    }
+
+    // =========================================================================
+    // 8. GAME ENGINE 3: SENTENCE BUILDER (ترتيب الجمل - 6 Sentences)
+    // =========================================================================
+    function initSentenceGame(levelId) {
+      const items = CURRICULUM[levelId].sentence;
+      gameState = {
+        type: 'sentence',
+        items,
+        index: 0,
+        score: 0,
+        pool: [],
+        tray: [],
+        checked: false,
+        isCorrect: false,
+        showHint: false
+      };
+      setupSentenceItem();
+    }
+
+    function setupSentenceItem() {
+      const item = gameState.items[gameState.index];
+      let indexed = item.words.map((w, i) => ({ uid: i, text: w }));
+      let shuffled = shuffleArray(indexed);
+      if (shuffled.every((x, i) => x.uid === i) && shuffled.length > 1) {
+        [shuffled[0], shuffled[shuffled.length - 1]] = [shuffled[shuffled.length - 1], shuffled[0]];
+      }
+      gameState.pool = shuffled;
+      gameState.tray = [];
+      gameState.checked = false;
+      gameState.isCorrect = false;
+      gameState.showHint = false;
+      renderSentenceStep();
+    }
+
+    function renderSentenceStep() {
+      const { items, index, score, pool, tray, checked, isCorrect, showHint } = gameState;
+      const item = items[index];
+      const dict = UI_STRINGS[state.lang];
+
+      document.getElementById('arenaMetric1').textContent =
+        state.lang === 'ar' ? `الجملة ${index + 1} / ${items.length}` : `Sentence ${index + 1} / ${items.length}`;
+      document.getElementById('arenaMetric2').textContent =
+        state.lang === 'ar' ? `صحيحة: ${score}` : `Correct: ${score}`;
+      document.getElementById('arenaProgressBar').style.width = `${((index + (checked ? 1 : 0)) / items.length) * 100}%`;
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6">
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                ${state.lang === 'ar' ? 'كوّن الجملة العربية لهذا المعنى' : 'Build the Arabic sentence for:'}
+              </span>
+              <button id="sentenceHintBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                <span>${dict.hintBtn}</span>
+              </button>
+            </div>
+            <p class="en-text text-lg sm:text-xl font-bold text-navy-900 dark:text-white">${item.en}</p>
+            ${
+              showHint
+                ? `<div class="text-xs pt-1 text-amber-700 dark:text-gold-400 flex flex-wrap gap-x-2">
+                     <span class="ar-text">${formatArabic(item.hintAr)}</span>
+                     <span>·</span>
+                     <span class="en-text">${item.hintEn}</span>
+                   </div>`
+                : ''
+            }
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              ${state.lang === 'ar' ? 'ترتيب الجملة (اضغط على الكلمة لإزالتها):' : 'Your Arabic sentence (RTL — tap a word to remove):'}
+            </div>
+            <div id="sentenceTray" dir="rtl"
+              class="min-h-[76px] p-4 rounded-2xl border-2 border-dashed flex flex-wrap items-center gap-2.5 transition-colors ${
+                checked
+                  ? isCorrect
+                    ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-500/10'
+                    : 'border-rose-500 bg-rose-50/70 dark:bg-rose-500/10'
+                  : 'border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-navy-800/40'
+              }">
+            </div>
+          </div>
+
+          <div id="sentencePool" dir="rtl" class="flex flex-wrap items-center justify-center gap-2.5 pt-1"></div>
+
+          <div id="sentenceFeedback" class="${checked ? '' : 'hidden'} p-4 rounded-xl border text-sm space-y-1.5 animate-pop"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button id="sentenceClearBtn" type="button" ${checked || tray.length === 0 ? 'disabled' : ''}
+              class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-navy-800 disabled:opacity-40 transition-colors">
+              ${dict.clearTray}
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              ${
+                !checked
+                  ? `<button id="sentenceCheckBtn" type="button" ${tray.length !== item.words.length ? 'disabled' : ''}
+                       class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm disabled:opacity-40 transition-colors">
+                       ${dict.checkAnswer}
+                     </button>`
+                  : `<button id="sentenceNextBtn" type="button"
+                       class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition-colors">
+                       <span>${index + 1 < items.length ? dict.nextQuestion : dict.finishGame}</span>
+                       <i data-lucide="${state.lang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-4 h-4"></i>
+                     </button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sentenceHintBtn').addEventListener('click', () => {
+        playTone('click');
+        gameState.showHint = !gameState.showHint;
+        renderSentenceStep();
+      });
+
+      const trayEl = document.getElementById('sentenceTray');
+      if (tray.length === 0) {
+        trayEl.innerHTML = `<span class="text-xs text-slate-400">${
+          state.lang === 'ar' ? 'اختر الكلمات من الأسفل بالترتيب الصحيح...' : 'Tap words below in order to build the sentence...'
+        }</span>`;
+      } else {
+        tray.forEach((chip, pos) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = checked;
+          btn.className = 'ar-text px-3.5 py-2 rounded-xl bg-sky-500 text-white font-bold text-base shadow-sm hover:opacity-90 transition-all';
+          btn.textContent = formatArabic(chip.text);
+          btn.addEventListener('click', () => {
+            if (gameState.checked) return;
+            playTone('click');
+            const removed = gameState.tray.splice(pos, 1)[0];
+            gameState.pool.push(removed);
+            renderSentenceStep();
+          });
+          trayEl.appendChild(btn);
+        });
+      }
+
+      const poolEl = document.getElementById('sentencePool');
+      pool.forEach((chip, pos) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = checked;
+        btn.className = 'ar-text px-4 py-2 rounded-xl bg-white dark:bg-navy-800 border-2 border-slate-200 dark:border-slate-700 hover:border-gold-500 font-bold text-base text-navy-900 dark:text-white shadow-sm transition-all';
+        btn.textContent = formatArabic(chip.text);
+        btn.addEventListener('click', () => {
+          if (gameState.checked) return;
+          playTone('click');
+          const picked = gameState.pool.splice(pos, 1)[0];
+          gameState.tray.push(picked);
+          renderSentenceStep();
+        });
+        poolEl.appendChild(btn);
+      });
+
+      document.getElementById('sentenceClearBtn').addEventListener('click', () => {
+        if (gameState.checked) return;
+        playTone('click');
+        gameState.pool = [...gameState.pool, ...gameState.tray];
+        gameState.tray = [];
+        renderSentenceStep();
+      });
+
+      if (!checked) {
+        document.getElementById('sentenceCheckBtn').addEventListener('click', () => {
+          const built = gameState.tray.map((c) => c.text).join(' ');
+          const target = item.words.join(' ');
+          gameState.checked = true;
+          gameState.isCorrect = built === target;
+          if (gameState.isCorrect) {
+            gameState.score++;
+            playTone('correct');
+          } else {
+            playTone('wrong');
+          }
+          renderSentenceStep();
+        });
+      } else {
+        const fb = document.getElementById('sentenceFeedback');
+        fb.className = `p-4 rounded-xl border text-sm space-y-1.5 animate-pop ${
+          isCorrect
+            ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
+        }`;
+        const fullSentence = item.words.join(' ');
+        fb.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold">${state.lang === 'ar' ? (isCorrect ? 'جملة صحيحة!' : 'الترتيب الصحيح:') : (isCorrect ? 'Perfect!' : 'Correct order:')}</span>
+            <button id="sentenceSpeakBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold underline">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> ${dict.listenBtn}
+            </button>
+          </div>
+          <div class="ar-text text-lg font-bold">${formatArabic(fullSentence)}</div>
+        `;
+        document.getElementById('sentenceSpeakBtn').addEventListener('click', () => speakArabic(fullSentence));
+
+        document.getElementById('sentenceNextBtn').addEventListener('click', () => {
+          playTone('click');
+          if (gameState.index + 1 < items.length) {
+            gameState.index++;
+            setupSentenceItem();
+          } else {
+            completeGame(`${gameState.score} / ${items.length}`, gameState.score / items.length);
+          }
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. GAME ENGINE 4: MEMORY CARDS (بطاقات الذاكرة - 16 Cards / 8 Pairs)
+    // =========================================================================
+    function initMemoryGame(levelId) {
+      const pairs = CURRICULUM[levelId].memory;
+      const deck = [];
+      pairs.forEach((p, idx) => {
+        deck.push({ uid: `ar_${idx}`, pairId: idx, side: 'ar', text: p.ar, emoji: p.emoji });
+        deck.push({ uid: `en_${idx}`, pairId: idx, side: 'en', text: p.en, emoji: p.emoji });
+      });
+      gameState = {
+        type: 'memory',
+        deck: shuffleArray(deck),
+        totalPairs: pairs.length,
+        flippedIndices: [],
+        matchedPairIds: new Set(),
+        moves: 0,
+        locked: false
+      };
+      renderMemoryBoard();
+    }
+
+    function renderMemoryBoard() {
+      const { deck, totalPairs, flippedIndices, matchedPairIds, moves } = gameState;
+
+      document.getElementById('arenaMetric1').textContent =
+        state.lang === 'ar' ? `الأزواج: ${matchedPairIds.size} / ${totalPairs}` : `Pairs: ${matchedPairIds.size} / ${totalPairs}`;
+      document.getElementById('arenaMetric2').textContent =
+        state.lang === 'ar' ? `الحركات: ${moves}` : `Moves: ${moves}`;
+      document.getElementById('arenaProgressBar').style.width = `${(matchedPairIds.size / totalPairs) * 100}%`;
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            ${
+              state.lang === 'ar'
+                ? 'اقلب بطاقتين في كل مرة لمطابقة الكلمة العربية مع معناها الإنجليزي (8 أزواج) · Match all 8 pairs'
+                : 'Flip two cards at a time to match all 8 Arabic–English pairs · اقلب بطاقتين لمطابقة 8 أزواج'
+            }
+          </div>
+          <div id="memoryGrid" class="grid grid-cols-4 gap-2.5 sm:gap-3.5"></div>
+        </div>
+      `;
+
+      const grid = document.getElementById('memoryGrid');
+      deck.forEach((card, idx) => {
+        const isMatched = matchedPairIds.has(card.pairId);
+        const isFlipped = flippedIndices.includes(idx);
+
+        const wrap = document.createElement('button');
+        wrap.type = 'button';
+        wrap.className = `memory-card h-24 sm:h-28 w-full focus:outline-none ${isFlipped ? 'flipped' : ''} ${isMatched ? 'matched' : ''}`;
+        wrap.innerHTML = `
+          <div class="memory-inner">
+            <div class="memory-face rounded-2xl bg-gradient-to-br from-sky-100 via-cyan-50 to-teal-100 dark:from-slate-800 dark:to-slate-700 border-2 border-sky-300 dark:border-slate-600 hover:border-sky-500 flex flex-col items-center justify-center gap-1 shadow-sm transition-colors">
+              <span class="text-sky-600 dark:text-sky-300 font-extrabold text-xl">؟</span>
+              <span class="text-[10px] text-sky-700/70 dark:text-slate-400 font-semibold">بطاقة</span>
+            </div>
+            <div class="memory-face memory-back rounded-2xl border-2 flex flex-col items-center justify-center p-1.5 text-center shadow-sm ${
+              isMatched
+                ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200'
+                : 'bg-white dark:bg-navy-900 border-gold-500 text-navy-900 dark:text-white'
+            }">
+              <span class="text-lg sm:text-xl mb-0.5">${card.emoji}</span>
+              <span class="${card.side === 'ar' ? 'ar-text text-sm sm:text-base font-bold' : 'en-text text-[11px] sm:text-xs font-bold'} leading-tight">
+                ${card.side === 'ar' ? formatArabic(card.text) : card.text}
+              </span>
+            </div>
+          </div>
+        `;
+
+        wrap.addEventListener('click', () => handleMemoryFlip(idx));
+        grid.appendChild(wrap);
+      });
+    }
+
+    function handleMemoryFlip(idx) {
+      if (gameState.locked) return;
+      const card = gameState.deck[idx];
+      if (gameState.matchedPairIds.has(card.pairId)) return;
+      if (gameState.flippedIndices.includes(idx)) return;
+
+      playTone('click');
+      gameState.flippedIndices.push(idx);
+      renderMemoryBoard();
+
+      if (gameState.flippedIndices.length === 2) {
+        gameState.moves++;
+        gameState.locked = true;
+        const [i1, i2] = gameState.flippedIndices;
+        const c1 = gameState.deck[i1];
+        const c2 = gameState.deck[i2];
+
+        if (c1.pairId === c2.pairId) {
+          gameState.matchedPairIds.add(c1.pairId);
+          gameState.flippedIndices = [];
+          gameState.locked = false;
+          playTone('correct');
+          renderMemoryBoard();
+
+          if (gameState.matchedPairIds.size === gameState.totalPairs) {
+            const acc = Math.min(1, (gameState.totalPairs * 1.5) / Math.max(gameState.moves, 1));
+            setTimeout(() => {
+              completeGame(`${gameState.moves} moves`, acc);
+            }, 400);
+          }
+        } else {
+          playTone('wrong');
+          setTimeout(() => {
+            gameState.flippedIndices = [];
+            gameState.locked = false;
+            renderMemoryBoard();
+          }, 750);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 10. GAME ENGINE 5: FILL IN THE BLANK (أكمل الفراغ - 6 Sentences)
+    // =========================================================================
+    function initFillGame(levelId) {
+      const items = CURRICULUM[levelId].fill.map((item) => ({
+        ...item,
+        shuffledOptions: shuffleArray(item.options)
+      }));
+      gameState = {
+        type: 'fill',
+        items,
+        index: 0,
+        score: 0,
+        answered: false,
+        chosen: null
+      };
+      renderFillStep();
+    }
+
+    function renderFillStep() {
+      const { items, index, score, answered, chosen } = gameState;
+      const item = items[index];
+      const dict = UI_STRINGS[state.lang];
+      const isCorrect = chosen === item.correct;
+
+      document.getElementById('arenaMetric1').textContent =
+        state.lang === 'ar' ? `الجملة ${index + 1} / ${items.length}` : `Item ${index + 1} / ${items.length}`;
+      document.getElementById('arenaMetric2').textContent =
+        state.lang === 'ar' ? `النقاط: ${score}` : `Score: ${score}`;
+      document.getElementById('arenaProgressBar').style.width = `${((index + (answered ? 1 : 0)) / items.length) * 100}%`;
+
+      const blankText = answered ? formatArabic(chosen) : '______';
+      const blankStyle = answered
+        ? isCorrect
+          ? 'bg-emerald-100 dark:bg-emerald-500/25 text-emerald-800 dark:text-emerald-200 border-emerald-500'
+          : 'bg-rose-100 dark:bg-rose-500/25 text-rose-800 dark:text-rose-200 border-rose-500'
+        : 'bg-amber-50 dark:bg-gold-500/20 text-gold-600 dark:text-gold-400 border-gold-500/60';
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6">
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-3 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+              ${state.lang === 'ar' ? 'اختر الكلمة المناسبة لملء الفراغ' : 'Choose the right word to complete the sentence'}
+            </div>
+            <p class="ar-text text-xl sm:text-2xl font-bold text-navy-900 dark:text-white leading-loose">
+              ${formatArabic(item.before)}
+              <span class="inline-block px-3 py-0.5 mx-1 rounded-xl border-2 ${blankStyle}">${blankText}</span>
+              ${formatArabic(item.after)}
+            </p>
+            <p class="en-text text-sm text-slate-600 dark:text-slate-300">${item.en}</p>
+          </div>
+
+          <div id="fillOptionsGrid" dir="rtl" class="grid grid-cols-2 gap-3"></div>
+
+          <div id="fillFeedback" class="${answered ? '' : 'hidden'} p-4 rounded-xl border text-sm space-y-1.5 animate-pop"></div>
+
+          <div class="flex justify-end">
+            <button id="fillNextBtn" type="button" class="${answered ? '' : 'hidden'} inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition-colors">
+              <span>${index + 1 < items.length ? dict.nextQuestion : dict.finishGame}</span>
+              <i data-lucide="${state.lang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const grid = document.getElementById('fillOptionsGrid');
+      item.shuffledOptions.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = answered;
+
+        let cls = 'bg-white dark:bg-navy-800 border-slate-200 dark:border-slate-700 hover:border-gold-500 text-navy-900 dark:text-white';
+        if (answered) {
+          if (opt === item.correct) {
+            cls = 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+          } else if (opt === chosen) {
+            cls = 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200 animate-shake';
+          } else {
+            cls = 'bg-slate-50 dark:bg-navy-900 border-slate-200 dark:border-slate-800 opacity-50';
+          }
+        }
+
+        btn.className = `ar-text p-4 rounded-xl border-2 font-bold text-lg text-center transition-all ${cls}`;
+        btn.textContent = formatArabic(opt);
+        btn.addEventListener('click', () => {
+          if (gameState.answered) return;
+          gameState.answered = true;
+          gameState.chosen = opt;
+          if (opt === item.correct) {
+            gameState.score++;
+            playTone('correct');
+          } else {
+            playTone('wrong');
+          }
+          renderFillStep();
+        });
+        grid.appendChild(btn);
+      });
+
+      if (answered) {
+        const fullSentence = `${item.before} ${item.correct} ${item.after}`;
+        const fb = document.getElementById('fillFeedback');
+        fb.className = `p-4 rounded-xl border text-sm space-y-1.5 animate-pop ${
+          isCorrect
+            ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
+        }`;
+        fb.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold">${state.lang === 'ar' ? (isCorrect ? 'ممتاز!' : `الإجابة الصحيحة: ${formatArabic(item.correct)}`) : (isCorrect ? 'Spot on!' : `Correct answer: ${formatArabic(item.correct)}`)}</span>
+            <button id="fillSpeakBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold underline">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> ${dict.listenBtn}
+            </button>
+          </div>
+          <div class="ar-text text-sm">${formatArabic(item.explainAr)}</div>
+          <div class="en-text text-xs opacity-85">${item.explainEn}</div>
+        `;
+        document.getElementById('fillSpeakBtn').addEventListener('click', () => speakArabic(fullSentence));
+
+        document.getElementById('fillNextBtn').addEventListener('click', () => {
+          playTone('click');
+          if (gameState.index + 1 < items.length) {
+            gameState.index++;
+            gameState.answered = false;
+            gameState.chosen = null;
+            renderFillStep();
+          } else {
+            completeGame(`${gameState.score} / ${items.length}`, gameState.score / items.length);
+          }
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 11. GAME ENGINE 6: TRUE OR FALSE (صح أم خطأ - 6 Statements)
+    // =========================================================================
+    function initTFGame(levelId) {
+      const items = CURRICULUM[levelId].tf;
+      gameState = {
+        type: 'tf',
+        items,
+        index: 0,
+        score: 0,
+        streak: 0,
+        answered: false,
+        chosen: null
+      };
+      renderTFStep();
+    }
+
+    function renderTFStep() {
+      const { items, index, score, streak, answered, chosen } = gameState;
+      const item = items[index];
+      const dict = UI_STRINGS[state.lang];
+      const isCorrect = chosen === item.isTrue;
+
+      document.getElementById('arenaMetric1').textContent =
+        state.lang === 'ar' ? `العبارة ${index + 1} / ${items.length}` : `Card ${index + 1} / ${items.length}`;
+      document.getElementById('arenaMetric2').textContent =
+        state.lang === 'ar' ? `النقاط: ${score}${streak > 1 ? ` · 🔥 ${streak}` : ''}` : `Score: ${score}${streak > 1 ? ` · 🔥 ${streak}` : ''}`;
+      document.getElementById('arenaProgressBar').style.width = `${((index + (answered ? 1 : 0)) / items.length) * 100}%`;
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-6">
+          <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-3 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+              ${state.lang === 'ar' ? 'هل هذه العبارة اللغوية صحيحة أم خاطئة؟' : 'Is this Arabic statement True or False?'}
+            </div>
+            <p class="ar-text text-xl sm:text-2xl font-bold text-navy-900 dark:text-white leading-relaxed">${formatArabic(item.statementAr)}</p>
+            <p class="en-text text-sm text-slate-600 dark:text-slate-300">${item.statementEn}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <button id="tfTrueBtn" type="button" ${answered ? 'disabled' : ''}
+              class="p-5 rounded-2xl border-2 font-extrabold text-base sm:text-lg flex flex-col items-center justify-center gap-2 transition-all ${
+                answered
+                  ? item.isTrue
+                    ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300'
+                    : chosen === true
+                    ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 animate-shake'
+                    : 'bg-slate-50 dark:bg-navy-900 border-slate-200 dark:border-slate-800 opacity-50'
+                  : 'bg-white dark:bg-navy-800 border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:bg-emerald-50/40 dark:hover:bg-emerald-500/10'
+              }">
+              <i data-lucide="check-circle-2" class="w-7 h-7 text-emerald-500"></i>
+              <span>${dict.trueBtn}</span>
+            </button>
+
+            <button id="tfFalseBtn" type="button" ${answered ? 'disabled' : ''}
+              class="p-5 rounded-2xl border-2 font-extrabold text-base sm:text-lg flex flex-col items-center justify-center gap-2 transition-all ${
+                answered
+                  ? !item.isTrue
+                    ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300'
+                    : chosen === false
+                    ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 animate-shake'
+                    : 'bg-slate-50 dark:bg-navy-900 border-slate-200 dark:border-slate-800 opacity-50'
+                  : 'bg-white dark:bg-navy-800 border-slate-200 dark:border-slate-700 hover:border-rose-500 hover:bg-rose-50/40 dark:hover:bg-rose-500/10'
+              }">
+              <i data-lucide="x-circle" class="w-7 h-7 text-rose-500"></i>
+              <span>${dict.falseBtn}</span>
+            </button>
+          </div>
+
+          <div id="tfFeedback" class="${answered ? '' : 'hidden'} p-4 rounded-xl border text-sm space-y-1 animate-pop"></div>
+
+          <div class="flex justify-end">
+            <button id="tfNextBtn" type="button" class="${answered ? '' : 'hidden'} inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition-colors">
+              <span>${index + 1 < items.length ? dict.nextQuestion : dict.finishGame}</span>
+              <i data-lucide="${state.lang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const handlePick = (val) => {
+        if (gameState.answered) return;
+        gameState.answered = true;
+        gameState.chosen = val;
+        if (val === item.isTrue) {
+          gameState.score++;
+          gameState.streak++;
+          playTone('correct');
+        } else {
+          gameState.streak = 0;
+          playTone('wrong');
+        }
+        renderTFStep();
+      };
+
+      document.getElementById('tfTrueBtn').addEventListener('click', () => handlePick(true));
+      document.getElementById('tfFalseBtn').addEventListener('click', () => handlePick(false));
+
+      if (answered) {
+        const fb = document.getElementById('tfFeedback');
+        fb.className = `p-4 rounded-xl border text-sm space-y-1 animate-pop ${
+          isCorrect
+            ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
+        }`;
+        fb.innerHTML = `
+          <div class="font-bold">${state.lang === 'ar' ? (isCorrect ? 'إجابة دقيقة!' : 'انتبه للتفصيلة') : (isCorrect ? 'Correct!' : 'Not quite!')}</div>
+          <div class="ar-text text-sm">${formatArabic(item.explainAr)}</div>
+          <div class="en-text text-xs opacity-85">${item.explainEn}</div>
+        `;
+
+        document.getElementById('tfNextBtn').addEventListener('click', () => {
+          playTone('click');
+          if (gameState.index + 1 < items.length) {
+            gameState.index++;
+            gameState.answered = false;
+            gameState.chosen = null;
+            renderTFStep();
+          } else {
+            completeGame(`${gameState.score} / ${items.length}`, gameState.score / items.length);
+          }
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+
+    // =========================================================================
+    // 11B. ILLUSTRATED STORIES ENGINE (القصص المصورة)
+    // =========================================================================
+    function switchDashboardTab(tab) {
+      state.dashboardTab = tab;
+      stopStorySpeech();
+      const gamesBtn = document.getElementById('tabGamesBtn');
+      const storiesBtn = document.getElementById('tabStoriesBtn');
+      const gamesPanel = document.getElementById('gamesTabPanel');
+      const storiesPanel = document.getElementById('storiesTabPanel');
+
+      if (tab === 'games') {
+        gamesBtn.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-sky-500 text-white shadow-sm';
+        storiesBtn.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700';
+        gamesPanel.classList.remove('hidden');
+        storiesPanel.classList.add('hidden');
+      } else {
+        storiesBtn.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-sky-500 text-white shadow-sm';
+        gamesBtn.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700';
+        gamesPanel.classList.add('hidden');
+        storiesPanel.classList.remove('hidden');
+        renderStoriesSection();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function stopStorySpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    function renderStoriesSection() {
+      const libView = document.getElementById('storiesLibraryView');
+      const readerView = document.getElementById('storyReaderView');
+
+      if (state.activeStoryId) {
+        libView.classList.add('hidden');
+        readerView.classList.remove('hidden');
+        renderStoryReader(state.activeStoryId);
+        return;
+      }
+
+      readerView.classList.add('hidden');
+      libView.classList.remove('hidden');
+
+      // Filter pills
+      const filters = [
+        { id: 'ALL', label: state.lang === 'ar' ? 'الكل' : 'All' },
+        { id: 'A1', label: 'A1' },
+        { id: 'A2-B1', label: 'A2–B1' },
+        { id: 'B2-C1', label: 'B2–C1' }
+      ];
+      const filterBar = document.getElementById('storyFilterBar');
+      filterBar.innerHTML = '';
+      filters.forEach((f) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = state.storyFilter === f.id;
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+          active
+            ? 'bg-sky-500 text-white border-sky-500'
+            : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-300'
+        }`;
+        btn.textContent = f.label;
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.storyFilter = f.id;
+          renderStoriesSection();
+        });
+        filterBar.appendChild(btn);
+      });
+
+      // Story cards
+      const grid = document.getElementById('storiesGridContainer');
+      grid.innerHTML = '';
+      const filtered = state.storyFilter === 'ALL'
+        ? STORIES
+        : STORIES.filter((st) => st.level === state.storyFilter);
+
+      filtered.forEach((story) => {
+        const card = document.createElement('div');
+        card.className = 'group bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xs hover:border-sky-400 hover:shadow-md transition-all flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-video overflow-hidden bg-sky-50">
+              <img src="${story.image}" alt="${story.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white/90 dark:bg-slate-900/90 text-sky-700 dark:text-sky-300 text-[11px] font-extrabold shadow-xs backdrop-blur-xs">
+                ${story.levelLabelAr}
+              </span>
+            </div>
+            <div class="p-4 space-y-2">
+              <h3 class="heading-font font-bold text-lg text-slate-800 dark:text-white leading-snug">${formatArabic(story.titleAr)}</h3>
+              ${state.lang === 'en' ? `<div class="text-xs text-slate-500">${story.titleEn}</div>` : ''}
+              <p class="ar-text text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                ${formatArabic(story.paragraphs[0].ar)}
+              </p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1 ${story.audio ? 'text-emerald-600 dark:text-emerald-400 font-bold' : ''}"><i data-lucide="volume-2" class="w-3.5 h-3.5 ${story.audio ? 'text-emerald-500' : 'text-sky-500'}"></i> ${story.audio ? 'صوت مدمج' : 'صوت تجريبي'}</span>
+              <span class="inline-flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> ${story.vocab.length} مفردات</span>
+              ${story.exercises ? `<span class="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-bold"><i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> تدريبات</span>` : ''}
+            </div>
+            <button type="button" data-open-story="${story.id}"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold transition-colors">
+              <span>${state.lang === 'ar' ? 'اقرأ القصة' : 'Read Story'}</span>
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+        card.querySelector('[data-open-story]').addEventListener('click', () => {
+          playTone('click');
+          state.activeStoryId = story.id;
+          state.showStoryEnglish = false;
+          renderStoriesSection();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        grid.appendChild(card);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderStoryReader(storyId) {
+      const story = STORIES.find((st) => st.id === storyId);
+      if (!story) return;
+
+      const reader = document.getElementById('storyReaderView');
+      const activeAudioSrc = state.storyAudioUrls[story.id] || story.audio || null;
+
+      reader.innerHTML = `
+        <!-- Top Back Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="backToStoriesBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="${state.lang === 'ar' ? 'arrow-right' : 'arrow-left'}" class="w-4 h-4"></i>
+            <span>${state.lang === 'ar' ? 'العودة لمكتبة القصص' : 'Back to Stories'}</span>
+          </button>
+
+          <button id="toggleStoryEnBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-sky-400 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-sky-500"></i>
+            <span>${state.showStoryEnglish ? (state.lang === 'ar' ? 'إخفاء الترجمة' : 'Hide English') : (state.lang === 'ar' ? 'إظهار الترجمة' : 'Show English')}</span>
+          </button>
+        </div>
+
+        <!-- Story Main Card -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+          <!-- Illustration Hero -->
+          <div class="relative aspect-[16/8] sm:aspect-[16/7] bg-sky-50 overflow-hidden">
+            <img src="${story.image}" alt="${story.titleAr}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/15 to-transparent flex items-end p-5 sm:p-7">
+              <div class="space-y-1 text-white">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-500/90 text-white text-xs font-bold">${story.levelLabelAr}</span>
+                <h2 class="heading-font text-2xl sm:text-3xl font-bold drop-shadow-xs">${formatArabic(story.titleAr)}</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audio Player Bar -->
+          <div class="p-4 sm:p-5 bg-sky-50/70 dark:bg-slate-900/60 border-b border-sky-100 dark:border-slate-700 space-y-3">
+            ${
+              activeAudioSrc
+                ? `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                     <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-bold shrink-0">
+                       <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center">
+                         <i data-lucide="headphones" class="w-4 h-4"></i>
+                       </span>
+                       <span>${state.lang === 'ar' ? 'التسجيل الصوتي للقصة' : 'Story Audio Narration'}</span>
+                     </div>
+                     <audio id="storyNativeAudio" controls src="${activeAudioSrc}" class="w-full sm:flex-1 h-10"></audio>
+                     <div class="flex items-center gap-2 shrink-0">
+                       <button id="storySpeedBtn" type="button"
+                         class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-sky-700 dark:text-sky-300">
+                         ${state.storyRate}x
+                       </button>
+                       <label for="storyAudioUploadInput"
+                         class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-600 hover:border-sky-400 text-xs font-semibold text-sky-700 dark:text-sky-300 transition-colors">
+                         <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                         <span>${state.lang === 'ar' ? 'تغيير الصوت' : 'Replace Audio'}</span>
+                       </label>
+                       <input id="storyAudioUploadInput" type="file" accept="audio/*" class="hidden" />
+                     </div>
+                   </div>`
+                : `<div class="flex flex-wrap items-center justify-between gap-3">
+                     <div class="flex flex-wrap items-center gap-2">
+                       <button id="storyPlayTtsBtn" type="button"
+                         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-bold transition-colors shadow-2xs">
+                         <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                         <span>${state.lang === 'ar' ? 'استمع للقصة (نموذج صوتي)' : 'Listen (Audio Demo)'}</span>
+                       </button>
+                       <button id="storyStopTtsBtn" type="button"
+                         class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-rose-400 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">
+                         <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                         <span>${state.lang === 'ar' ? 'إيقاف' : 'Stop'}</span>
+                       </button>
+                       <button id="storySpeedBtn" type="button"
+                         class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-sky-700 dark:text-sky-300">
+                         ${state.storyRate}x
+                       </button>
+                     </div>
+                     <div class="flex items-center gap-2">
+                       <label for="storyAudioUploadInput"
+                         class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-sky-200 dark:border-slate-600 hover:border-sky-400 text-xs font-bold text-sky-700 dark:text-sky-300 transition-colors">
+                         <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                         <span>${state.lang === 'ar' ? 'ارفع صوتك للقصة (MP3/WAV)' : 'Upload Your Audio'}</span>
+                       </label>
+                       <input id="storyAudioUploadInput" type="file" accept="audio/*" class="hidden" />
+                     </div>
+                   </div>`
+            }
+          </div>
+
+          <!-- Story Content + Vocabulary Split -->
+          <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Story Text -->
+            <div class="lg:col-span-2 space-y-4">
+              <h3 class="heading-font text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                <i data-lucide="align-right" class="w-4 h-4 text-sky-500"></i>
+                <span>${state.lang === 'ar' ? 'نصّ القصة' : 'Story Text'}</span>
+              </h3>
+              <div class="space-y-4">
+                ${story.paragraphs
+                  .map(
+                    (p, idx) => `
+                    <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700/70 space-y-2">
+                      <div class="flex items-start justify-between gap-3">
+                        <p class="ar-text text-lg sm:text-xl leading-loose text-slate-800 dark:text-slate-100 font-medium">${formatArabic(p.ar)}</p>
+                        <button type="button" data-read-para="${idx}" title="استمع للفقرة"
+                          class="shrink-0 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-sky-600 dark:text-sky-400 transition-colors">
+                          <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                      ${state.showStoryEnglish ? `<p class="en-text text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-700">${p.en}</p>` : ''}
+                    </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Story Vocabulary Sidebar -->
+            <div class="space-y-3">
+              <h3 class="heading-font text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                <i data-lucide="bookmark" class="w-4 h-4 text-teal-500"></i>
+                <span>${state.lang === 'ar' ? 'مفردات القصة' : 'Key Vocabulary'}</span>
+              </h3>
+              <div class="space-y-2.5">
+                ${story.vocab
+                  .map(
+                    (v, vIdx) => `
+                    <button type="button" data-vocab-idx="${vIdx}"
+                      class="w-full p-3 rounded-xl bg-sky-50/50 dark:bg-slate-900/50 border border-sky-100 dark:border-slate-700 hover:border-sky-400 text-start flex items-center justify-between gap-2 transition-colors">
+                      <div>
+                        <div class="ar-text font-bold text-base text-slate-800 dark:text-white">${formatArabic(v.ar)}</div>
+                        <div class="en-text text-xs text-slate-500 dark:text-slate-400">${v.en}</div>
+                      </div>
+                      <i data-lucide="volume-2" class="w-4 h-4 text-sky-500 shrink-0"></i>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Comprehension & Practice Exercises -->
+        <div id="storyExercisesContainer"></div>
+      `;
+
+      document.getElementById('backToStoriesBtn').addEventListener('click', () => {
+        playTone('click');
+        stopStorySpeech();
+        state.activeStoryId = null;
+        renderStoriesSection();
+      });
+
+      document.getElementById('toggleStoryEnBtn').addEventListener('click', () => {
+        playTone('click');
+        state.showStoryEnglish = !state.showStoryEnglish;
+        renderStoryReader(story.id);
+      });
+
+      const nativeAudio = document.getElementById('storyNativeAudio');
+      if (nativeAudio) {
+        nativeAudio.playbackRate = state.storyRate;
+      }
+
+      const playTtsBtn = document.getElementById('storyPlayTtsBtn');
+      if (playTtsBtn) {
+        playTtsBtn.addEventListener('click', () => {
+          const fullText = story.paragraphs.map((p) => p.ar).join(' ');
+          if (!('speechSynthesis' in window)) {
+            showToast('النطق الصوتي غير مدعوم في هذا المتصفح');
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(fullText);
+            utter.lang = 'ar-SA';
+            utter.rate = state.storyRate;
+            window.speechSynthesis.speak(utter);
+            showToast('جاري تشغيل الصوت التجريبي للقصة...');
+          } catch (e) {}
+        });
+      }
+
+      const stopTtsBtn = document.getElementById('storyStopTtsBtn');
+      if (stopTtsBtn) {
+        stopTtsBtn.addEventListener('click', () => {
+          playTone('click');
+          stopStorySpeech();
+        });
+      }
+
+      document.getElementById('storySpeedBtn').addEventListener('click', () => {
+        playTone('click');
+        const speeds = [0.75, 0.9, 1, 1.15];
+        const nextIdx = (speeds.indexOf(state.storyRate) + 1) % speeds.length;
+        state.storyRate = speeds[nextIdx];
+        if (nativeAudio) {
+          nativeAudio.playbackRate = state.storyRate;
+          document.getElementById('storySpeedBtn').textContent = `${state.storyRate}x`;
+        } else {
+          renderStoryReader(story.id);
+        }
+      });
+
+      document.getElementById('storyAudioUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        state.storyAudioUrls[story.id] = url;
+        showToast('تم تحميل الملف الصوتي للقصة بنجاح!');
+        renderStoryReader(story.id);
+      });
+
+      reader.querySelectorAll('[data-read-para]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-read-para'));
+          speakArabic(story.paragraphs[idx].ar);
+        });
+      });
+
+      reader.querySelectorAll('[data-vocab-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-vocab-idx'));
+          speakArabic(story.vocab[idx].ar);
+        });
+      });
+
+      renderStoryExercises(story);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getStoryAnswerBucket(storyId) {
+      if (!state.storyAnswers[storyId]) {
+        state.storyAnswers[storyId] = { mcq: {}, tf: {}, fill: {}, rewarded: false };
+      }
+      return state.storyAnswers[storyId];
+    }
+
+    function renderStoryExercises(story) {
+      const container = document.getElementById('storyExercisesContainer');
+      if (!container) return;
+
+      if (!story.exercises) {
+        container.innerHTML = `
+          <div class="bg-sky-50/60 dark:bg-slate-800/70 rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-5 text-center text-sm text-slate-600 dark:text-slate-300">
+            <i data-lucide="sparkles" class="w-5 h-5 text-sky-500 mx-auto mb-1.5"></i>
+            ${state.lang === 'ar' ? 'تدريبات هذه القصة قيد الإعداد — يمكنك تجربة تدريبات قصة «صباح جميل في القاهرة» الآن!' : 'Exercises for this story are coming soon!'}
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const ex = story.exercises;
+      const bucket = getStoryAnswerBucket(story.id);
+      const totalQ = ex.mcq.length + ex.tf.length + ex.fill.length;
+      const answeredCount =
+        Object.keys(bucket.mcq).length + Object.keys(bucket.tf).length + Object.keys(bucket.fill).length;
+
+      let correctCount = 0;
+      ex.mcq.forEach((item, i) => { if (bucket.mcq[i] === item.correct) correctCount++; });
+      ex.tf.forEach((item, i) => { if (bucket.tf[i] === item.isTrue) correctCount++; });
+      ex.fill.forEach((item, i) => { if (bucket.fill[i] === item.correct) correctCount++; });
+
+      // Award XP once when all 12 story exercise items are answered
+      if (answeredCount === totalQ && !bucket.rewarded) {
+        bucket.rewarded = true;
+        state.xp += 45;
+        saveProgress();
+        document.getElementById('xpDisplay').textContent = state.xp;
+        playTone('win');
+        showToast('أحسنت! أنهيت جميع تدريبات القصة (+45 XP)');
+        if (typeof window.confetti === 'function') {
+          try { window.confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 } }); } catch (e) {}
+        }
+      }
+
+      const tab = state.storyExerciseTab;
+      const tabBtnClass = (active) =>
+        active
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-2xs transition-colors'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-600 transition-colors';
+
+      let bodyHtml = '';
+
+      if (tab === 'mcq') {
+        bodyHtml = `<div class="space-y-4">
+          ${ex.mcq
+            .map((item, idx) => {
+              const picked = bucket.mcq[idx];
+              const isDone = picked !== undefined;
+              const isRight = picked === item.correct;
+              return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="ar-text font-bold text-base sm:text-lg text-slate-800 dark:text-white">${idx + 1}. ${formatArabic(item.qAr)}</div>
+                    ${state.showStoryEnglish ? `<span class="en-text text-xs text-slate-400">${item.qEn}</span>` : ''}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${item.options
+                      .map((opt, optIdx) => {
+                        let cls = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200';
+                        if (isDone) {
+                          if (optIdx === item.correct) cls = 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold';
+                          else if (optIdx === picked) cls = 'bg-rose-50 dark:bg-rose-500/15 border-rose-500 text-rose-800 dark:text-rose-200';
+                          else cls = 'bg-white/60 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 opacity-55';
+                        }
+                        return `<button type="button" data-story-mcq="${idx}" data-opt="${optIdx}" ${isDone ? 'disabled' : ''}
+                          class="ar-text px-3.5 py-2.5 rounded-xl border-2 text-start text-sm sm:text-base transition-all ${cls}">
+                          ${formatArabic(opt)}
+                        </button>`;
+                      })
+                      .join('')}
+                  </div>
+                  ${
+                    isDone
+                      ? `<div class="text-xs sm:text-sm px-3.5 py-2 rounded-xl ${isRight ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300'}">
+                           <span class="font-bold">${isRight ? 'إجابة صحيحة!' : 'راجع القصة:'}</span> ${formatArabic(item.explainAr)}
+                         </div>`
+                      : ''
+                  }
+                </div>
+              `;
+            })
+            .join('')}
+        </div>`;
+      } else if (tab === 'tf') {
+        bodyHtml = `<div class="space-y-3.5">
+          ${ex.tf
+            .map((item, idx) => {
+              const picked = bucket.tf[idx];
+              const isDone = picked !== undefined;
+              const isRight = picked === item.isTrue;
+              return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700 space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p class="ar-text font-bold text-base text-slate-800 dark:text-white">${idx + 1}. ${formatArabic(item.sAr)}</p>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-story-tf="${idx}" data-val="true" ${isDone ? 'disabled' : ''}
+                        class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all ${
+                          isDone
+                            ? item.isTrue
+                              ? 'bg-emerald-50 border-emerald-500 text-emerald-700'
+                              : picked === true
+                              ? 'bg-rose-50 border-rose-500 text-rose-700'
+                              : 'bg-white border-slate-200 opacity-50'
+                            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+                        }">صح</button>
+                      <button type="button" data-story-tf="${idx}" data-val="false" ${isDone ? 'disabled' : ''}
+                        class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all ${
+                          isDone
+                            ? !item.isTrue
+                              ? 'bg-emerald-50 border-emerald-500 text-emerald-700'
+                              : picked === false
+                              ? 'bg-rose-50 border-rose-500 text-rose-700'
+                              : 'bg-white border-slate-200 opacity-50'
+                            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-rose-400'
+                        }">خطأ</button>
+                    </div>
+                  </div>
+                  ${
+                    isDone
+                      ? `<div class="text-xs sm:text-sm px-3.5 py-2 rounded-xl ${isRight ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300'}">
+                           ${formatArabic(item.explainAr)}
+                         </div>`
+                      : ''
+                  }
+                </div>
+              `;
+            })
+            .join('')}
+        </div>`;
+      } else if (tab === 'fill') {
+        bodyHtml = `<div class="space-y-4">
+          ${ex.fill
+            .map((item, idx) => {
+              const picked = bucket.fill[idx];
+              const isDone = picked !== undefined;
+              const isRight = picked === item.correct;
+              const blankStyle = isDone
+                ? isRight
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-500'
+                  : 'bg-rose-100 text-rose-800 border-rose-500'
+                : 'bg-amber-50 text-amber-700 border-amber-300';
+              return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700 space-y-3">
+                  <p class="ar-text text-base sm:text-lg font-bold text-slate-800 dark:text-white leading-loose">
+                    ${idx + 1}. ${formatArabic(item.before)}
+                    <span class="inline-block px-3 py-0.5 mx-1 rounded-lg border-2 ${blankStyle}">${isDone ? formatArabic(picked) : '______'}</span>
+                    ${formatArabic(item.after)}
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    ${item.options
+                      .map((opt) => {
+                        let cls = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200';
+                        if (isDone) {
+                          if (opt === item.correct) cls = 'bg-emerald-50 border-emerald-500 text-emerald-800 font-bold';
+                          else if (opt === picked) cls = 'bg-rose-50 border-rose-500 text-rose-800';
+                          else cls = 'bg-white/60 border-slate-200 opacity-50';
+                        }
+                        return `<button type="button" data-story-fill="${idx}" data-word="${opt}" ${isDone ? 'disabled' : ''}
+                          class="ar-text px-3.5 py-2 rounded-xl border-2 text-sm font-semibold transition-all ${cls}">
+                          ${formatArabic(opt)}
+                        </button>`;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-700">
+            <div>
+              <h3 class="heading-font text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-sky-500"></i>
+                <span>تدريبات الفهم والاستيعاب على القصة</span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                أجب عن التدريبات الثلاثة بعد قراءة القصة والاستماع إليها
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold">
+                النتيجة: ${correctCount} / ${totalQ}
+              </span>
+              <button id="resetStoryExBtn" type="button" title="إعادة التدريبات"
+                class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-slate-600 dark:text-slate-300 transition-colors">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Exercise Sub-Tabs -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-ex-tab="mcq" class="${tabBtnClass(tab === 'mcq')}">
+              1. اختيار من متعدد (${Object.keys(bucket.mcq).length}/${ex.mcq.length})
+            </button>
+            <button type="button" data-ex-tab="tf" class="${tabBtnClass(tab === 'tf')}">
+              2. صح أم خطأ (${Object.keys(bucket.tf).length}/${ex.tf.length})
+            </button>
+            <button type="button" data-ex-tab="fill" class="${tabBtnClass(tab === 'fill')}">
+              3. أكمل من القصة (${Object.keys(bucket.fill).length}/${ex.fill.length})
+            </button>
+          </div>
+
+          ${bodyHtml}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-ex-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          state.storyExerciseTab = btn.getAttribute('data-ex-tab');
+          renderStoryExercises(story);
+        });
+      });
+
+      document.getElementById('resetStoryExBtn').addEventListener('click', () => {
+        playTone('click');
+        state.storyAnswers[story.id] = { mcq: {}, tf: {}, fill: {}, rewarded: bucket.rewarded };
+        renderStoryExercises(story);
+      });
+
+      container.querySelectorAll('[data-story-mcq]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.getAttribute('data-story-mcq'));
+          const optIdx = Number(btn.getAttribute('data-opt'));
+          bucket.mcq[qIdx] = optIdx;
+          playTone(optIdx === ex.mcq[qIdx].correct ? 'correct' : 'wrong');
+          renderStoryExercises(story);
+        });
+      });
+
+      container.querySelectorAll('[data-story-tf]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.getAttribute('data-story-tf'));
+          const val = btn.getAttribute('data-val') === 'true';
+          bucket.tf[qIdx] = val;
+          playTone(val === ex.tf[qIdx].isTrue ? 'correct' : 'wrong');
+          renderStoryExercises(story);
+        });
+      });
+
+      container.querySelectorAll('[data-story-fill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.getAttribute('data-story-fill'));
+          const word = btn.getAttribute('data-word');
+          bucket.fill[qIdx] = word;
+          playTone(word === ex.fill[qIdx].correct ? 'correct' : 'wrong');
+          renderStoryExercises(story);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    function bindGlobalEvents() {
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        playTone('click');
+        state.activeStoryId = null;
+        showDashboard();
+      });
+
+      document.getElementById('tabGamesBtn').addEventListener('click', () => {
+        playTone('click');
+        switchDashboardTab('games');
+      });
+
+      document.getElementById('tabStoriesBtn').addEventListener('click', () => {
+        playTone('click');
+        switchDashboardTab('stories');
+      });
+
+      document.getElementById('backToDashboardBtn').addEventListener('click', () => {
+        playTone('click');
+        showDashboard();
+      });
+
+      document.getElementById('restartCurrentGameBtn').addEventListener('click', () => {
+        playTone('click');
+        if (state.activeGame) launchGame(state.selectedLevel, state.activeGame);
+      });
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        playTone('click');
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        saveProgress();
+        applyThemeAndDirection();
+        if (state.activeView === 'dashboard') { renderDashboard(); if (state.dashboardTab === 'stories') renderStoriesSection(); }
+        else if (state.activeGame) rerenderActiveGameLanguage();
+      });
+
+      document.getElementById('tashkeelToggleBtn').addEventListener('click', () => {
+        playTone('click');
+        state.tashkeel = !state.tashkeel;
+        saveProgress();
+        applyThemeAndDirection();
+        showToast(
+          state.tashkeel
+            ? (state.lang === 'ar' ? 'تم تفعيل التشكيل · Diacritics ON' : 'Diacritics ON · التشكيل مفعّل')
+            : (state.lang === 'ar' ? 'تم إخفاء التشكيل · Diacritics OFF' : 'Diacritics OFF · التشكيل مخفي')
+        );
+        if (state.activeView === 'arena' && state.activeGame) rerenderActiveGameLanguage();
+        else if (state.activeView === 'dashboard' && state.dashboardTab === 'stories') renderStoriesSection();
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveProgress();
+        applyThemeAndDirection();
+        if (state.sound) playTone('click');
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        playTone('click');
+        state.dark = !state.dark;
+        saveProgress();
+        applyThemeAndDirection();
+      });
+
+      document.getElementById('modalPlayAgainBtn').addEventListener('click', () => {
+        playTone('click');
+        launchGame(state.selectedLevel, state.activeGame);
+      });
+
+      document.getElementById('modalNextGameBtn').addEventListener('click', () => {
+        playTone('click');
+        const idx = GAME_TYPES.findIndex((g) => g.id === state.activeGame);
+        const nextGame = GAME_TYPES[(idx + 1) % GAME_TYPES.length];
+        launchGame(state.selectedLevel, nextGame.id);
+      });
+
+      document.getElementById('modalBackHomeBtn').addEventListener('click', () => {
+        playTone('click');
+        showDashboard();
+      });
+
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        playTone('click');
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        playTone('click');
+        document.getElementById('resetModal').classList.add('hidden');
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        playTone('click');
+        state.xp = 0;
+        state.completed = {};
+        saveProgress();
+        document.getElementById('resetModal').classList.add('hidden');
+        renderDashboard();
+        showToast(state.lang === 'ar' ? 'تمت إعادة ضبط التقدّم · Progress reset' : 'Progress reset · تمت إعادة الضبط');
+      });
+    }
+
+    function rerenderActiveGameLanguage() {
+      const gameMeta = GAME_TYPES.find((g) => g.id === state.activeGame);
+      const lvlMeta = LEVELS.find((l) => l.id === state.selectedLevel);
+      document.getElementById('arenaGameTitle').textContent =
+        state.lang === 'ar' ? gameMeta.arName : `${gameMeta.enName} · ${gameMeta.arName}`;
+      document.getElementById('arenaGameSubtitle').textContent =
+        state.lang === 'ar' ? lvlMeta.arName : lvlMeta.enName;
+
+      if (gameState.type === 'quiz') renderQuizStep();
+      else if (gameState.type === 'match') renderMatchBoard();
+      else if (gameState.type === 'sentence') renderSentenceStep();
+      else if (gameState.type === 'memory') renderMemoryBoard();
+      else if (gameState.type === 'fill') renderFillStep();
+      else if (gameState.type === 'tf') renderTFStep();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      bindGlobalEvents();
+      applyThemeAndDirection();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
